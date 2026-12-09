@@ -1,0 +1,9 @@
+{
+  "name": "Daymark 2.0",
+  "short_name": "Daymark",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101511",
+  "theme_color": "#111713",
+  "description": "Dark premium weekly planner and habit tracker"
+}

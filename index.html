@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111713">
+<title>Daymark 2.0</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#101511;--panel:#18211b;--panel2:#202b23;--line:#2e3b31;--text:#e9f0e8;--muted:#9eada0;--green:#a4c47d;--green2:#668b58;--red:#e18d83;--shadow:0 16px 45px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0,#203326 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;transition:.18s}button:hover{border-color:var(--green);transform:translateY(-1px)}button.primary{background:var(--green);color:#132016;border-color:transparent;font-weight:700}button.ghost{background:transparent}button.danger{color:var(--red)}input,textarea,select{width:100%;background:#111914;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);outline:none}input:focus,textarea:focus,select:focus{border-color:var(--green)}textarea{min-height:80px;resize:vertical}
+.wrap{max-width:1180px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#b4d58a,#537d4e);display:grid;place-items:center;color:#132016;font-weight:900;font-size:22px}.brand h1{font-size:20px;margin:0;letter-spacing:-.5px}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.card{background:linear-gradient(145deg,#1b251e,#151d18);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);min-width:0}.card h2{margin:0 0 14px;font-size:17px}.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);font-weight:700}.welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.welcome h2{font-size:27px;letter-spacing:-1px;margin:6px 0}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{padding:13px;background:#111914;border-radius:14px;border:1px solid #263229}.stat b{display:block;font-size:24px}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.section-head h2{margin:0}.week-nav{display:flex;gap:6px;align-items:center}.week-nav button{padding:6px 10px}.list{display:grid;gap:8px}.item{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#111914;border:1px solid #273329;border-radius:12px}.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--green);flex:none}.item .label{flex:1;min-width:0;overflow-wrap:anywhere}.item.done .label{text-decoration:line-through;color:var(--muted)}.item .tag{font-size:10px;color:var(--green);border:1px solid #3b523c;border-radius:99px;padding:3px 7px}.rowform{display:flex;gap:8px;margin-top:12px}.rowform input{flex:1}.habitgrid{display:grid;grid-template-columns:1fr repeat(7,30px);gap:7px;align-items:center}.habitgrid .day{font-size:10px;text-align:center;color:var(--muted)}.habitgrid .habitname{font-size:13px;overflow-wrap:anywhere}.habitgrid button{padding:0;width:27px;height:27px;border-radius:8px;background:#111914}.habitgrid button.on{background:var(--green);color:#152016;border-color:var(--green)}.goal{padding:12px;background:#111914;border-radius:12px;margin-bottom:9px}.goal-top{display:flex;gap:8px;align-items:center}.goal-top span{flex:1}.bar{height:6px;background:#2b382e;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#6c965d,#b4d58a);border-radius:99px}.chart{height:145px;display:flex;align-items:end;gap:10px;padding:10px 0}.barcol{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:end}.barcol i{width:100%;max-width:34px;background:linear-gradient(180deg,#b5d88d,#5b8152);border-radius:8px 8px 3px 3px;min-height:3px;transition:height .3s}.barcol small{color:var(--muted);font-size:10px}.barcol em{font-style:normal;font-size:10px;color:var(--green)}.full{grid-column:1/-1}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:20px;z-index:5}.modal.show{display:grid}.modalbox{max-width:450px;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}.modalbox h2{margin-top:0}.modalbox .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#d1e6b2;color:#142016;padding:10px 16px;border-radius:12px;font-weight:700;display:none;z-index:10}.locked{max-width:420px;margin:12vh auto;padding:24px}.footer{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:780px){.wrap{padding:14px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{align-items:flex-start;flex-direction:column}.stats{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr}.card{padding:16px}.welcome h2{font-size:23px}.habitgrid{grid-template-columns:minmax(90px,1fr) repeat(7,26px);gap:5px}.habitgrid button{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<div id="lockScreen" class="locked card" style="display:none">
+<div class="brand"><div class="logo">D</div><div><h1>Daymark 2.0</h1><small>Your week, with intention.</small></div></div>
+<h2 style="margin-top:28px">Welcome back</h2><p class="muted">Enter your app PIN to unlock your tracker.</p>
+<input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digit PIN">
+<button class="primary" style="width:100%;margin-top:12px" onclick="unlock()">Unlock Daymark</button><p id="lockError" class="muted"></p>
+</div>
+<div id="app" class="wrap">
+<header class="top">
+<div class="brand"><div class="logo">D</div><div><h1>Daymark <span style="color:var(--green)">2.0</span></h1><small>Make the week count.</small></div></div>
+<div class="top-actions"><button class="ghost" onclick="openSettings()">⚙ Settings</button><button onclick="exportData()">Export backup</button><button onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept=".json" hidden onchange="importData(event)"></div>
+</header>
+<main class="grid">
+<section class="card">
+<div class="welcome"><div><div class="eyebrow" id="todayLabel">TODAY</div><h2>Plan with purpose.</h2><div class="muted">Small wins compound. Start with one.</div></div><div class="tag" id="weekLabel">THIS WEEK</div></div>
+<div class="stats"><div class="stat"><b id="taskStat">0/0</b><span>Tasks completed</span></div><div class="stat"><b id="habitStat">0%</b><span>Habit consistency</span></div><div class="stat"><b id="goalStat">0/0</b><span>Goals achieved</span></div></div>
+</section>
+<section class="card"><div class="section-head"><h2>Weekly focus</h2><div class="week-nav"><button onclick="changeWeek(-1)">‹</button><button onclick="changeWeek(1)">›</button></div></div><p class="muted" id="weekRange"></p><div class="chart" id="chart"></div><div class="muted" style="font-size:12px">Daily task completion</div></section>
+<section class="card"><div class="section-head"><h2>Daily planner</h2><select id="daySelect" style="width:auto;max-width:160px" onchange="render()"></select></div><div class="list" id="tasks"></div><form class="rowform" onsubmit="addTask(event)"><input id="taskInput" placeholder="Add a task…" maxlength="120" required><select id="priority" style="width:100px"><option>Normal</option><option>High</option><option>Low</option></select><button class="primary">Add</button></form></section>
+<section class="card"><div class="section-head"><h2>Habit rhythm</h2><button onclick="addHabitPrompt()">+ Habit</button></div><p class="muted" style="font-size:12px">Tap a square to mark the habit complete for that day.</p><div class="habitgrid" id="habitGrid"></div></section>
+<section class="card"><div class="section-head"><h2>Weekly goals</h2><button onclick="addGoalPrompt()">+ Goal</button></div><div id="goals"></div></section>
+<section class="card"><h2>Weekly reflection</h2><textarea id="reflection" placeholder="What went well? What will you improve next week?" oninput="saveReflection()"></textarea><div class="muted" style="font-size:12px;margin-top:8px">Saved automatically on this device.</div></section>
+<section class="card full"><div class="section-head"><h2>Week history</h2><button onclick="showHistory()">View previous weeks</button></div><div id="history" class="muted">Your past weekly snapshots will appear here.</div></section>
+</main><div class="footer">Daymark 2.0 · Your data stays in this browser unless you export or share a backup.</div>
+</div>
+<div class="modal" id="modal"><div class="modalbox" id="modalContent"></div></div><div class="toast" id="toast"></div>
+<script>
+const KEY='daymark2_data', PINKEY='daymark2_pin';
+let data=load(),weekOffset=0,unlocked=true;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{weeks:{},habits:['Read','Study','Move','Plan tomorrow'],goals:[],reflection:{}}}catch{return{weeks:{},habits:['Read','Study','Move','Plan tomorrow'],goals:[],reflection:{}}}}
+function monday(d){d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
+function dateKey(d){return d.toISOString().slice(0,10)}
+function weekStart(){let d=monday(new Date());d.setDate(d.getDate()+weekOffset*7);return d}
+function days(){let s=weekStart();return Array.from({length:7},(_,i)=>{let d=new Date(s);d.setDate(d.getDate()+i);return d})}
+function weekKey(){return dateKey(weekStart())}
+function wk(){let k=weekKey();if(!data.weeks[k])data.weeks[k]={tasks:Array.from({length:7},()=>[]),habits:{},goals:[],reflection:''};return data.weeks[k]}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function toast(t){let el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',1800)}
+function render(){if(!unlocked)return;let ds=days(),w=wk();document.getElementById('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}).toUpperCase();document.getElementById('weekLabel').textContent=weekOffset===0?'CURRENT WEEK':weekOffset<0?`${-weekOffset} WEEK${weekOffset<-1?'S':''} AGO`:`${weekOffset} WEEK${weekOffset>1?'S':''} AHEAD`;document.getElementById('weekRange').textContent=ds[0].toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+ds[6].toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+let sel=document.getElementById('daySelect');let prev=sel.value;sel.innerHTML=ds.map((d,i)=>`<option value="${i}">${d.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</option>`).join('');sel.value=prev||String(Math.max(0,ds.findIndex(d=>dateKey(d)===dateKey(new Date()))));
+let tasks=w.tasks.reduce((a,x)=>a+x.length,0),done=w.tasks.reduce((a,x)=>a+x.filter(t=>t.done).length,0);document.getElementById('taskStat').textContent=done+'/'+tasks;
+let hcount=0,hdone=0;data.habits.forEach((h,hi)=>ds.forEach((d,di)=>{hcount++;if(w.habits[hi+'-'+di])hdone++}));document.getElementById('habitStat').textContent=hcount?Math.round(hdone/hcount*100)+'%':'0%';
+document.getElementById('goalStat').textContent=w.goals.filter(g=>g.done).length+'/'+w.goals.length;
+document.getElementById('tasks').innerHTML=w.tasks[+sel.value].map((t,i)=>`<div class="item ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${sel.value},${i})"><span class="label">${esc(t.text)}</span><span class="tag">${esc(t.priority)}</span><button class="ghost danger" onclick="deleteTask(${sel.value},${i})">×</button></div>`).join('')||'<p class="muted">No tasks planned for this day yet.</p>';
+let hg='<div class="day"></div>'+ds.map(d=>`<div class="day">${d.toLocaleDateString(undefined,{weekday:'narrow'})}</div>`).join('');data.habits.forEach((h,hi)=>{hg+=`<div class="habitname">${esc(h)} <button class="ghost danger" style="padding:0 4px;border:0" onclick="removeHabit(${hi})">×</button></div>`+ds.map((d,di)=>`<button class="${w.habits[hi+'-'+di]?'on':''}" title="${esc(h)} · ${d.toLocaleDateString()}" onclick="toggleHabit(${hi},${di})">${w.habits[hi+'-'+di]?'✓':''}</button>`).join('')});document.getElementById('habitGrid').innerHTML=hg;
+document.getElementById('goals').innerHTML=w.goals.map((g,i)=>`<div class="goal"><div class="goal-top"><input type="checkbox" style="width:18px" ${g.done?'checked':''} onchange="toggleGoal(${i})"><span>${esc(g.text)}</span><button class="ghost danger" onclick="deleteGoal(${i})">×</button></div><div class="bar"><i style="width:${g.done?100:0}%"></i></div></div>`).join('')||'<p class="muted">Add one meaningful goal for this week.</p>';
+document.getElementById('reflection').value=w.reflection||'';
+document.getElementById('chart').innerHTML=w.tasks.map((arr,i)=>{let n=arr.length?Math.round(arr.filter(t=>t.done).length/arr.length*100):0;return`<div class="barcol"><em>${n}%</em><i style="height:${n}%"></i><small>${ds[i].toLocaleDateString(undefined,{weekday:'short'})}</small></div>`}).join('');
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addTask(e){e.preventDefault();wk().tasks[+document.getElementById('daySelect').value].push({text:document.getElementById('taskInput').value.trim(),priority:document.getElementById('priority').value,done:false});document.getElementById('taskInput').value='';save()}
+function toggleTask(d,i){wk().tasks[d][i].done=!wk().tasks[d][i].done;save()}
+function deleteTask(d,i){wk().tasks[d].splice(i,1);save()}
+function toggleHabit(h,d){wk().habits[h+'-'+d]=!wk().habits[h+'-'+d];save()}
+function addHabitPrompt(){modal(`<h2>New habit</h2><input id="newHabit" maxlength="50" placeholder="e.g. Practice math"><div class="actions"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="addHabit()">Add habit</button></div>`)}
+function addHabit(){let v=document.getElementById('newHabit').value.trim();if(v&&!data.habits.includes(v)){data.habits.push(v);save()}closeModal()}
+function removeHabit(i){if(confirm('Remove this habit from your tracker?')){data.habits.splice(i,1);save()}}
+function addGoalPrompt(){modal(`<h2>Weekly goal</h2><input id="newGoal" maxlength="100" placeholder="e.g. Finish 3 physics chapters"><div class="actions"><button onclick="closeModal()">Cancel</button><button class="primary" onclick="addGoal()">Add goal</button></div>`)}
+function addGoal(){let v=document.getElementById('newGoal').value.trim();if(v)wk().goals.push({text:v,done:false});save();closeModal()}
+function toggleGoal(i){wk().goals[i].done=!wk().goals[i].done;save()}
+function deleteGoal(i){wk().goals.splice(i,1);save()}
+function saveReflection(){wk().reflection=document.getElementById('reflection').value;localStorage.setItem(KEY,JSON.stringify(data))}
+function changeWeek(n){weekOffset+=n;render()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daymark-backup-'+dateKey(new Date())+'.json';a.click();URL.revokeObjectURL(a.href);toast('Backup downloaded. Upload it to your private Drive.')}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.weeks||!Array.isArray(x.habits))throw 0;if(confirm('Replace current Daymark data with this backup?')){data=x;save();toast('Backup restored')}}catch{alert('That file is not a valid Daymark backup.')}};r.readAsText(f);e.target.value=''}
+function showHistory(){let keys=Object.keys(data.weeks).sort().reverse();document.getElementById('history').innerHTML=keys.length?keys.map(k=>{let w=data.weeks[k],t=w.tasks.flat(),d=t.filter(x=>x.done).length;return`<div class="item" style="margin:7px 0"><span class="label"><b>${k}</b><br>${d}/${t.length} tasks · ${w.goals.filter(g=>g.done).length}/${w.goals.length} goals</span><button onclick="loadHistoryReflection('${k}')">Reflection</button></div>`}).join(''):'No saved weeks yet.'}
+function loadHistoryReflection(k){alert(data.weeks[k].reflection||'No reflection written for this week.')}
+function modal(content){document.getElementById('modalContent').innerHTML=content;document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}
+function openSettings(){modal(`<h2>Privacy & settings</h2><p class="muted">Your data is stored locally in this browser. Set a PIN to add a lock screen.</p><label>New 4–8 digit PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><div class="actions"><button class="danger" onclick="removePin()">Remove PIN</button><button onclick="closeModal()">Cancel</button><button class="primary" onclick="setPin()">Save PIN</button></div><p class="muted" style="font-size:12px">Drive: export a JSON backup, upload it to a folder set to Restricted in Google Drive, then import it on another device. This is manual backup/restore—not automatic live sync.</p>`)}
+function setPin(){let p=document.getElementById('newPin').value;if(!/^\d{4,8}$/.test(p)){alert('Use 4–8 digits.');return}localStorage.setItem(PINKEY,p);closeModal();toast('PIN enabled');}
+function removePin(){if(confirm('Remove app PIN?')){localStorage.removeItem(PINKEY);closeModal();toast('PIN removed')}}
+function unlock(){if(document.getElementById('unlockPin').value===localStorage.getItem(PINKEY)){unlocked=true;document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='block';render()}else document.getElementById('lockError').textContent='Incorrect PIN. Try again.'}
+if(localStorage.getItem(PINKEY)){unlocked=false;document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='block'}
+render();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>
